@@ -174,7 +174,7 @@ describe("Per-character cooldown groups", function()
 
     it("keeps a spell that is also this class's default", function()
         local db = sharedShape()
-        -- Recklessness (1719) is a warrior default; Deterrence (19263) a hunter's
+        -- Utility gets Recklessness (1719), a warrior default, and Deterrence (19263), a hunter's
         db.cooldowns.groups[2].spells = {
             { spellId = 1719, name = "Recklessness", enabled = true },
             { spellId = 19263, name = "Deterrence", enabled = true },
@@ -182,8 +182,8 @@ describe("Per-character cooldown groups", function()
         playAs("Warr", "WARRIOR")
         login(db)
         CT:LoadDefaultSpells()
-        assert.are.same({}, spellIds("g1"))
-        assert.are.same({ 1719 }, spellIds("g2"))
+        assert.are.same({ 1719 }, spellIds("g1"))
+        assert.are.same({}, spellIds("g2"))
     end)
 
     it("keeps each character's class marker, so a class swap does not reload defaults every login", function()
