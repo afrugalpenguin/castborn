@@ -134,6 +134,14 @@ local steps = {
         configKey = "armortracker",
     },
     {
+        id = "reactive",
+        title = "Reactive Abilities",
+        description = HL .. "Overpower|r and " .. HL .. "Revenge|r can only be used just after a dodge, block or parry, and the window is short. Each icon shows while you can use that ability, and disappears once you have, or once the window closes.",
+        tip = "Choose which abilities to show, and their size, in " .. HL .. "Options > Reactive|r.",
+        getFrame = function() return _G["Castborn_ReactiveTracker"] end,
+        configKey = "reactive",
+    },
+    {
         id = "seals",
         title = "Seal Tracker",
         description = "Your active seal, with a sweep for the time it has left.\n\nWhen no seal is up, the icon turns red with a |cffff3333!|r so you can reseal before a pull or after Judgement.",
@@ -183,6 +191,7 @@ local configKeyLabels = {
     absorbs = "Absorb Tracker",
     armortracker = "Armour Tracker",
     seals = "Seal Tracker",
+    reactive = "Reactive Abilities",
     cooldowntext = "Cooldown Text",
 }
 
@@ -213,6 +222,7 @@ local keyForClass = {
     -- Every class gets the food reminder, even without a self-buff
     armortracker = function(class) return true end,
     seals = function(class) return class == "PALADIN" end,
+    reactive = function(class) return class == "WARRIOR" end,
 }
 
 -- Create a highlight frame that surrounds a target element: a gold chamfered outline with a
@@ -857,6 +867,14 @@ local function ShowTestFrame(frameId)
             frames.grouped = true
             return frames
         end
+    elseif frameId == "reactive" then
+        if CastbornDB.reactive and CastbornDB.reactive.enabled then
+            if CB.TestReactive then CB:TestReactive() end
+            local f = _G["Castborn_ReactiveTracker"]
+            if f then return f end
+        elseif CB.EndTestReactive then
+            CB:EndTestReactive()
+        end
     elseif frameId == "seals" then
         if CastbornDB.seals and CastbornDB.seals.enabled then
             if CB.TestSealTracker then CB:TestSealTracker() end
@@ -1173,6 +1191,7 @@ function Tutorial:End()
     if CB.EndTestAbsorbTracker then CB:EndTestAbsorbTracker() end
     if CB.EndTestArmorTracker then CB:EndTestArmorTracker() end
     if CB.EndTestSealTracker then CB:EndTestSealTracker() end
+    if CB.EndTestReactive then CB:EndTestReactive() end
     if CB.EndTestProgressPanel then CB:EndTestProgressPanel() end
     if CB.EndTestItems then CB:EndTestItems() end
 
