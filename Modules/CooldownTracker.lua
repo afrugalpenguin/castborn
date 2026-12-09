@@ -114,6 +114,58 @@ local function PrepareGroups(db)
     end
 end
 
+--------------------------------------------------------------------------------
+-- Groups belong to the character (#364)
+--------------------------------------------------------------------------------
+
+-- CastbornDB is shared by every character, so groups (and the spells in them) are also kept
+-- in CastbornDB.characters, which profiles leave alone: saved there at logout, put back at
+-- login. CastbornDB.cooldowns still holds the live set, so profiles and exports carry groups,
+-- and applying a profile gives the current character that profile's groups. A character
+-- with nothing saved yet (its first login since this) keeps the set it logged in with.
+local CHARACTER_KEYS = { "groups", "nextGroupId", "loadedForClass", "defaultsLoaded" }
+
+-- This character's entry in CastbornDB.characters; created only when create is set
+local function CharacterData(create)
+    local name, realm = UnitName("player"), GetRealmName()
+    if not name or not realm then return nil end
+    local key = name .. "-" .. realm
+    if create then
+        CastbornDB.characters = CastbornDB.characters or {}
+        CastbornDB.characters[key] = CastbornDB.characters[key] or {}
+    end
+    return CastbornDB.characters and CastbornDB.characters[key]
+end
+
+function CooldownTracker.RestoreCharacterGroups(db)
+    local data = CharacterData(false)
+    local saved = data and data.cooldowns
+    if type(saved) ~= "table" or type(saved.groups) ~= "table" then return end
+    for _, key in ipairs(CHARACTER_KEYS) do
+        db[key] = saved[key]
+    end
+end
+
+function CooldownTracker.SaveCharacterGroups(db)
+    if type(db) ~= "table" or db.groups == nil then return end
+    local data = CharacterData(true)
+    if not data then return end
+    local saved = {}
+    for _, key in ipairs(CHARACTER_KEYS) do
+        saved[key] = db[key]
+    end
+    data.cooldowns = saved
+end
+
+-- Saved variables are written at logout, so saving here loses nothing
+local logoutFrame = CreateFrame("Frame")
+logoutFrame:RegisterEvent("PLAYER_LOGOUT")
+logoutFrame:SetScript("OnEvent", function()
+    if CastbornDB and CastbornDB.cooldowns then
+        CooldownTracker.SaveCharacterGroups(CastbornDB.cooldowns)
+    end
+end)
+
 -- The groups list. Migrates first if the old shape turns up (an old profile or import).
 function CooldownTracker:GetGroups()
     local db = CastbornDB.cooldowns
@@ -602,6 +654,7 @@ end
 
 Castborn:RegisterCallback("INIT", function()
     CastbornDB.cooldowns = Castborn:MergeDefaults(CastbornDB.cooldowns or {}, defaults)
+    CooldownTracker.RestoreCharacterGroups(CastbornDB.cooldowns)
     PrepareGroups(CastbornDB.cooldowns)
 end)
 
