@@ -47,6 +47,9 @@ _G.wipe = function(t)
     return t
 end
 
+-- WoW's alias for table.remove
+_G.tremove = table.remove
+
 -- Mock chat frame
 _G.DEFAULT_CHAT_FRAME = {
     AddMessage = function() end,

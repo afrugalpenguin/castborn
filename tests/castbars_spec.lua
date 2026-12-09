@@ -165,6 +165,27 @@ describe("CastBars seams (TBC behaviour)", function()
         end)
     end)
 
+    describe("IsHeldForPositioning", function()
+        local savedDB
+        before_each(function() savedDB = _G.CastbornDB end)
+        after_each(function() _G.CastbornDB = savedDB end)
+
+        it("holds a bar shown for positioning while frames are unlocked", function()
+            _G.CastbornDB = { locked = false }
+            assert.is_true(CB:IsHeldForPositioning({ shownForPositioning = true }))
+        end)
+
+        it("lets the bar go once frames are locked", function()
+            _G.CastbornDB = { locked = true }
+            assert.is_false(CB:IsHeldForPositioning({ shownForPositioning = true }))
+        end)
+
+        it("does not hold a bar that was not shown for positioning", function()
+            _G.CastbornDB = { locked = false }
+            assert.is_false(CB:IsHeldForPositioning({}))
+        end)
+    end)
+
     describe("IsHiddenTradeSkill", function()
         it("hides tradeskill casts only when the option is on", function()
             assert.is_truthy(CB:IsHiddenTradeSkill(true, { hideTradeSkills = true }))
