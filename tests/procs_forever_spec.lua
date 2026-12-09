@@ -128,6 +128,14 @@ describe("Forever proc tracker", function()
             assert.is_nil(PT:GetFilterIds()[20375])
         end)
 
+        -- No buff appears on the player and the glow event never reaches addons (#366)
+        it("does not list Overpower, which Forever gives no trackable aura", function()
+            for _, s in ipairs(PT.classProcs.WARRIOR) do
+                assert.are_not.equal("Overpower", s.name)
+                assert.are_not.equal(1282733, s.spellId)
+            end
+        end)
+
         it("lists no Season of Discovery leftovers, which Forever never teaches", function()
             local leftovers = { [425121] = true, [48108] = true, [427713] = true, [431666] = true,
                 [415414] = true, [413380] = true, [426157] = true }

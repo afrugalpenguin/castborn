@@ -111,7 +111,7 @@ ProcTracker.classProcs = {
         { spellId = 12328, name = "Death Wish" },         -- 12292 and 12328 swapped from TBC
         { spellId = 12292, name = "Sweeping Strikes" },
         { spellId = 1719, name = "Recklessness" },
-        { spellId = 1282733, name = "Overpower" },        -- Forever gives Overpower a real aura
+        -- No Overpower: no buff appears when it lights up, and the glow event never reaches addons (#366)
         { spellId = 1329555, name = "Reckless Swings" },
         { spellId = 1289681, name = "Bloodthrill" },      -- matched by name
         { spellId = 1323969, name = "Gore Drinker" },
