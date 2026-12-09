@@ -14,6 +14,14 @@ local whatsNewFrame = nil
 
 local changelog = {
     {
+        version = "8.14.1",
+        features = {},
+        fixes = {
+            "Unlocking frames (/cb unlock) now shows the castbars so you can move them",
+            "Unlocking frames no longer shows extra copies of the armour reminder icon",
+        },
+    },
+    {
         version = "8.14.0",
         features = {
             "Reactive Abilities: Warriors see Overpower and Revenge while they can use them (Options > Reactive)",

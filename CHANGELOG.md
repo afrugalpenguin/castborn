@@ -1,5 +1,10 @@
 # Changelog
 
+**v8.14.1**
+
+- Unlocking frames with /cb unlock now shows the player, target, target-of-target and focus castbars so you can move them. Before, they disappeared straight away
+- Unlocking frames no longer shows extra copies of the armour reminder icon left over from earlier rebuilds
+
 **v8.14.0**
 
 - New Reactive Abilities tracker for Warriors: Overpower and Revenge get their own movable icons, shown only while you can use them (after a dodge, block or parry) and hidden once used or once the window closes. Pick which to show and their size in Options > Reactive. Works on TBC and Forever
