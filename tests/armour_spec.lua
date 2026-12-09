@@ -73,6 +73,18 @@ describe("Armour reminder seams (TBC behaviour)", function()
         end)
     end)
 
+    describe("DestroySlot", function()
+        after_each(function() wipe(AT:GetSlots()) end)
+
+        it("stops unlock from showing a discarded alert again", function()
+            local f = { Hide = function() end, SetParent = function() end }
+            table.insert(AT:GetSlots(), { frame = f })
+            AT:DestroySlot(1)
+            assert.is_true(f.dragDisabled)
+            assert.are.equal(0, #AT:GetSlots())
+        end)
+    end)
+
     describe("GetSelectedBlessing", function()
         after_each(function() Castborn.unavailableOptions = nil end)
 

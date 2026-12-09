@@ -480,6 +480,11 @@ local function StopCast(frame, success)
     frame.fadeOut = 0.3
 end
 
+-- Whether unlock showed this bar for dragging and frames are still unlocked
+function CB:IsHeldForPositioning(frame)
+    return frame.shownForPositioning == true and CastbornDB.locked == false
+end
+
 local function CheckUnitCast(frame, unit)
     -- Don't check during test mode (let test values persist)
     if testModeActive then return end
@@ -489,6 +494,9 @@ local function CheckUnitCast(frame, unit)
         frame:Hide()
         return
     end
+
+    -- Keep a bar shown by unlock up until frames lock again
+    if CB:IsHeldForPositioning(frame) then return end
 
     if not UnitExists(unit) then
         frame:Hide()

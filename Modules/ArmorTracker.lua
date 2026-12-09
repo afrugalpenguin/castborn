@@ -412,11 +412,13 @@ function ArmorTracker:ShouldTrackRighteousFury(entry, db)
     return spellId ~= nil and Castborn:IsSpellKnown(spellId) == true
 end
 
-local function DestroySlot(index)
+function ArmorTracker:DestroySlot(index)
     local slot = slots[index]
     if slot and slot.frame then
         slot.frame:Hide()
         slot.frame:SetParent(nil)
+        -- Anchoring still lists the frame, so unlock would show it again
+        slot.frame.dragDisabled = true
     end
     tremove(slots, index)
 end
@@ -424,7 +426,7 @@ end
 local function BuildSlots()
     -- Destroy existing slots
     for i = #slots, 1, -1 do
-        DestroySlot(i)
+        ArmorTracker:DestroySlot(i)
     end
 
     local db = CB.db.armortracker
