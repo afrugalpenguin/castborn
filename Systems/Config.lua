@@ -9,7 +9,7 @@ function CB:ResetPositions()
     -- Cooldowns are reset separately below: their position lives on the main group
     local positionKeys = {"player", "target", "targettarget", "focus", "dots", "fsr", "swing", "gcd",
                           "interrupt", "procs", "multidot", "totems", "absorbs", "armortracker",
-                          "seals", "resources", "progress"}
+                          "seals", "reactive", "resources", "progress"}
 
     for _, key in ipairs(positionKeys) do
         local def = CB.defaults[key]
@@ -123,6 +123,11 @@ function CB:ResetPositions()
     local progressFrame = _G["Castborn_ProgressPanel"]
     if progressFrame and CB.db.progress then
         CB:ApplyPosition(progressFrame, "progress")
+    end
+    local reactiveFrame = _G["Castborn_ReactiveTracker"]
+    if reactiveFrame and CB.db.reactive then
+        CB:ApplyPosition(reactiveFrame, "reactive")
+        if CB.ReactiveTracker then CB.ReactiveTracker:ApplySettings() end
     end
     CB:Print("All positions reset to defaults")
 end

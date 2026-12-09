@@ -34,6 +34,7 @@ Modules/TotemTracker.lua
 Modules/AbsorbTracker.lua
 Modules/ArmorTracker.lua
 Modules/SealTracker.lua
+Modules/ReactiveTracker.lua
 Modules/ItemTracker.lua
 Modules/ProgressPanel.lua
 
