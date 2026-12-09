@@ -16,6 +16,7 @@ ignore:
   - "*.png"
   - "*.jpg"
   - RELEASE.md
+  - CLAUDE.md
   - docs
   - tests
   - .luacheckrc
