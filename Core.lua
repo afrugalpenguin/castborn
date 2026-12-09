@@ -374,6 +374,14 @@ CB.defaults = {
         warnInCombatOnly = false,
     },
 
+    reactive = {
+        enabled = true,
+        iconSize = 40,
+        point = "CENTER",
+        xPct = 0,
+        yPct = -0.12,
+    },
+
     resources = {
         enabled = true,
         showHealth = true,
@@ -956,7 +964,7 @@ mainFrame:SetScript("OnEvent", function(self, event, arg1)
         if Castborn.Anchoring then
             local positionKeys = {"player", "target", "targettarget", "focus", "dots", "fsr", "swing", "gcd",
                                   "interrupt", "cooldowns", "multidot", "procs", "totems", "absorbs", "armortracker",
-                                  "seals"}
+                                  "seals", "reactive"}
             for _, key in ipairs(positionKeys) do
                 if CB.db[key] then
                     Castborn.Anchoring:MigratePosition(CB.db[key])

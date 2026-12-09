@@ -831,6 +831,19 @@ function SpellData:GetSeals()
     return self:ForClient(self.seals)
 end
 
+-- Abilities usable only just after a dodge, block or parry, with no buff on the player, so
+-- the Reactive tracker shows them while they are usable. IDs are rank 1, looked up by name.
+SpellData.reactive = {
+    WARRIOR = {
+        { spellId = 7384, name = "Overpower" },
+        { spellId = 6572, name = "Revenge" },
+    },
+}
+
+function SpellData:GetReactive(class)
+    return self:ForClient(self.reactive[class])
+end
+
 -- Spells that share a seal's name but are not a seal cast (Seal of Command's proc hit)
 SpellData.sealIgnoreSpellIds = { [20424] = true }
 

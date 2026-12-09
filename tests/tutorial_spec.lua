@@ -77,6 +77,19 @@ describe("Tutorial steps", function()
             assert.is_true(load("WARRIOR"):IsStepShown(indexOf(Castborn.Tutorial, "armour")))
         end)
 
+        it("shows the reactive abilities step only to warriors, after armour", function()
+            local T = load("WARRIOR")
+            local ids = shownIds(T)
+            assert.is_true(T:IsStepShown(indexOf(T, "reactive")))
+            local armourAt
+            for i, id in ipairs(ids) do
+                if id == "armour" then armourAt = i end
+            end
+            assert.are.equal("reactive", ids[armourAt + 1])
+            assert.is_false(load("MAGE"):IsStepShown(indexOf(Castborn.Tutorial, "reactive")))
+            assert.is_false(load("PALADIN"):IsStepShown(indexOf(Castborn.Tutorial, "reactive")))
+        end)
+
         it("drops the five-second rule checkbox for a warrior", function()
             local T = load("WARRIOR")
             assert.are.same({ "gcd" }, T:GetShownKeys(T.steps[indexOf(T, "castbar_companions")]))
@@ -118,6 +131,11 @@ describe("Tutorial steps", function()
         it("keeps both companion checkboxes for a mage", function()
             local T = load("MAGE", true)
             assert.are.same({ "fsr", "gcd" }, T:GetShownKeys(T.steps[indexOf(T, "castbar_companions")]))
+        end)
+
+        it("shows the reactive abilities step to a warrior", function()
+            local T = load("WARRIOR", true)
+            assert.is_true(T:IsStepShown(indexOf(T, "reactive")))
         end)
 
         it("drops the five-second rule checkbox for a warrior", function()

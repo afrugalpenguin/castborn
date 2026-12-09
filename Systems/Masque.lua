@@ -32,6 +32,7 @@ function MasqueSupport:Init()
     self.groups.armor = MSQ:Group("Castborn", "Armour Icons")
     self.groups.items = MSQ:Group("Castborn", "Item Icons")
     self.groups.seals = MSQ:Group("Castborn", "Seal Icons")
+    self.groups.reactive = MSQ:Group("Castborn", "Reactive Icons")
 
     -- Bars hold no buttons: Castborn's bar skins read this group's skin and settings and draw
     -- them around the castbars and resource bars (Systems/BarSkin.lua). Masque calls back on any

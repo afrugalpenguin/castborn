@@ -69,6 +69,7 @@ local categories = {
     { id = "absorbs", name = "Absorbs", class = "MAGE" },
     { id = "armortracker", name = "Armour" },
     { id = "seals", name = "Seals", class = "PALADIN" },
+    { id = "reactive", name = "Reactive", class = "WARRIOR" },
     { divider = true },
     { id = "lookfeel", name = "Look & Feel" },
     { id = "profiles", name = "Profiles" },
@@ -95,6 +96,7 @@ local pageSubtitles = {
     absorbs = "Your absorb shields and what they have left.",
     armortracker = "A reminder when your self-buff or food buff is missing.",
     seals = "Your active seal and its time left.",
+    reactive = "Overpower and Revenge, while you can use them.",
     lookfeel = "The texture and font every Castborn bar uses.",
     profiles = "Save a set of settings and share it between characters.",
     changelog = "What changed in each version.",
@@ -745,6 +747,9 @@ function Options:BuildGeneral(parent)
             if Castborn.ArmorTracker and Castborn.ArmorTracker.SetEnabled then Castborn.ArmorTracker:SetEnabled(v) end
         end },
         { key = "seals", label = "Seal Tracker", class = "PALADIN" },
+        { key = "reactive", label = "Reactive Abilities", class = "WARRIOR", onChange = function()
+            if Castborn.ReactiveTracker then Castborn.ReactiveTracker:ApplySettings() end
+        end },
         { key = "interrupt", label = "Interrupt Tracker" },
         { key = "multidot", label = "Multi-DoT Tracker" },
         { key = "resources", label = "Resource Bars", onChange = function()
@@ -3117,6 +3122,39 @@ function moduleBuilders.seals(parent, db, y)
 
     local testBtn = CreateButton(parent, "Test Seal", 90, function()
         StartPreview("TestSealTracker", "EndTestSealTracker")
+    end)
+    testBtn:SetPoint("TOPLEFT", 0, y)
+
+    return y
+end
+
+function moduleBuilders.reactive(parent, db, y)
+    local RT = Castborn.ReactiveTracker
+    local function apply()
+        if RT and RT.ApplySettings then RT:ApplySettings() end
+    end
+
+    local enableCB = CreateCheckbox(parent, "Enable Reactive Abilities", db, "enabled", apply)
+    enableCB:SetPoint("TOPLEFT", 0, y)
+    y = y - 30
+
+    db.iconSize = db.iconSize or 40
+    local sizeSlider = CreateSlider(parent, "Icon Size", db, "iconSize", 24, 80, 4, apply)
+    sizeSlider:SetPoint("TOPLEFT", 0, y)
+    y = y - 50
+
+    -- One tick box per ability; unticked is stored as false
+    db.spells = db.spells or {}
+    local _, class = UnitClass("player")
+    for _, spell in ipairs(RT and RT:GetClassSpells(class) or {}) do
+        if db.spells[spell.name] == nil then db.spells[spell.name] = true end
+        local cb = CreateCheckbox(parent, "Show " .. spell.name, db.spells, spell.name, apply)
+        cb:SetPoint("TOPLEFT", 0, y)
+        y = y - 30
+    end
+
+    local testBtn = CreateButton(parent, "Test Reactive", 110, function()
+        StartPreview("TestReactive", "EndTestReactive")
     end)
     testBtn:SetPoint("TOPLEFT", 0, y)
 
