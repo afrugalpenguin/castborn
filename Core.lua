@@ -8,7 +8,7 @@ local CB = Castborn
 
 -- Addon info
 CB.name = "Castborn"
-CB.version = "8.13.0"
+CB.version = "8.14.0"
 
 -- Module registry and event bus
 CB.modules = {}

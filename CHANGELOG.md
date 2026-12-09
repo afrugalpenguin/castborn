@@ -1,5 +1,12 @@
 # Changelog
 
+**v8.14.0**
+
+- New Reactive Abilities tracker for Warriors: Overpower and Revenge get their own movable icons, shown only while you can use them (after a dodge, block or parry) and hidden once used or once the window closes. Pick which to show and their size in Options > Reactive. Works on TBC and Forever
+- Cooldowns: each character now keeps its own cooldown groups and the spells in them, so groups made on one character no longer appear on your others. Each character keeps a copy of its current groups the first time it logs in after this update
+- Cooldowns: default spells belonging to another class (or another race's racial) are now cleared out of your groups automatically. Spells you added yourself are kept, so remove any that came across from another character by hand
+- Forever: Overpower is no longer in the Warrior proc list, as Forever gives it no buff to track. The new Reactive Abilities tracker shows it instead
+
 **v8.13.0**
 
 - Armour Reminder: the Paladin blessing reminder now accepts any blessing (Might, Wisdom, Kings or Sanctuary, including Greater versions), so swapping blessings no longer shows one as missing. The dropdown, now called Blessing icon, only picks the icon shown before a blessing has been seen

@@ -14,6 +14,17 @@ local whatsNewFrame = nil
 
 local changelog = {
     {
+        version = "8.14.0",
+        features = {
+            "Reactive Abilities: Warriors see Overpower and Revenge while they can use them (Options > Reactive)",
+            "Cooldowns: each character keeps its own cooldown groups",
+        },
+        fixes = {
+            "Cooldowns: another class's default spells no longer carry over into your groups",
+            "Forever: Overpower moved from the proc list to the new Reactive Abilities tracker",
+        },
+    },
+    {
         version = "8.13.0",
         features = {
             "Armour Reminder: any Paladin blessing now counts, so swapping Wisdom for Kings no longer shows it as missing",

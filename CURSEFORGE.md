@@ -21,6 +21,7 @@ The same files run on WoW Forever and TBC Anniversary. Forever hides some combat
 | Proc Tracker | Yes | Yes | Blizzard draws the proc icons in combat, as addons can't read buffs there |
 | Armour Reminder | Yes | Yes | Checks your buffs out of combat; clears straight away when you rebuff in combat |
 | Seal Tracker | Yes | Yes | |
+| Reactive Abilities (Warrior) | Yes | Yes | |
 | Five Second Rule | Yes | Yes | Starts on any cast with a mana cost, including free Clearcasting casts |
 | Progress Panel (XP and reputation) | Yes | Yes | |
 | DoT and Multi-DoT Trackers | Yes | | |
@@ -41,7 +42,7 @@ Player, target, focus and target-of-target castbars with latency, class colours,
 
 ## Cooldowns, at a glance
 
-Track the abilities and trinkets that matter, with a ready glow when they come back. On Forever, Castborn also puts countdown numbers on your action bars, colour-coded by time left (white, then yellow under a minute, red under five seconds), and plays a pulse, burst or flash when a cooldown finishes. It works with Blizzard's bars and Bartender4.
+Track the abilities and trinkets that matter, with a ready glow when they come back. Each character keeps its own cooldown groups. On Forever, Castborn also puts countdown numbers on your action bars, colour-coded by time left (white, then yellow under a minute, red under five seconds), and plays a pulse, burst or flash when a cooldown finishes. It works with Blizzard's bars and Bartender4.
 
 ![Cooldown numbers on action buttons, coloured by time left](https://raw.githubusercontent.com/afrugalpenguin/castborn/main/images/cooldowntext.png)
 
@@ -64,6 +65,8 @@ The Armour Reminder flags a missing self-buff (mage and warlock armours, Inner F
 **Proc tracking**: live icons with remaining duration. Choose which of your class's procs to show, and add your own by spell ID or by dragging a spell from your spellbook.
 
 ![Proc tracking](https://raw.githubusercontent.com/afrugalpenguin/castborn/main/images/procs.png)
+
+**Reactive abilities** (Warrior): Overpower and Revenge appear only while you can use them, just after a dodge, block or parry.
 
 **Absorb tracking** (TBC Anniversary): remaining shield amount and time left.
 
