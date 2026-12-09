@@ -784,6 +784,41 @@ function CooldownTracker:LoadDefaultSpells()
         db.loadedForClass = class
     end
     self:DropOtherClientSpells()
+    self:DropOtherClassSpells(class, race)
+end
+
+-- Default spells of every other class and race that this class and race do not share
+local function OtherClassDefaultIds(class, race)
+    local data = Castborn.SpellData
+    local mine, theirs = {}, {}
+    local function scan(lists, own)
+        for key, list in pairs(lists or {}) do
+            for _, spell in ipairs(list) do
+                if key == own then mine[spell.spellId] = true else theirs[spell.spellId] = true end
+            end
+        end
+    end
+    scan(data.cooldowns, class)
+    scan(data.racialCooldowns, race)
+    for id in pairs(mine) do theirs[id] = nil end
+    return theirs
+end
+
+-- Groups are copied from whichever character played last (#364), so they can hold another
+-- class's defaults, which the options cannot delete. Drop those from every group; spells the
+-- player added themselves are left alone.
+function CooldownTracker:DropOtherClassSpells(class, race)
+    local data = Castborn.SpellData
+    if not data or not class then return end
+    local other = OtherClassDefaultIds(class, race)
+    for _, group in ipairs(self:GetGroups()) do
+        local spells = group.spells or {}
+        for i = #spells, 1, -1 do
+            if not spells[i].custom and other[spells[i].spellId] then
+                table.remove(spells, i)
+            end
+        end
+    end
 end
 
 -- Saved lists can hold defaults from the other client (a list made before the spell data was

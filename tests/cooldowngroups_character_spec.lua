@@ -142,6 +142,50 @@ describe("Per-character cooldown groups", function()
         assert.are.equal(4, CastbornDB.cooldowns.nextGroupId)
     end)
 
+    it("drops another class's and race's default spells from every group, keeping custom ones", function()
+        local db = sharedShape()
+        local utility = db.cooldowns.groups[2].spells
+        utility[#utility + 1] = { spellId = 853, name = "Hammer of Justice", enabled = true }
+        utility[#utility + 1] = { spellId = 20600, name = "Perception", enabled = true }        -- Human racial
+        utility[#utility + 1] = { spellId = 7744, name = "Will of the Forsaken", enabled = true } -- Undead racial
+        utility[#utility + 1] = { spellId = 99999, name = "Something Custom", enabled = true, custom = true }
+        login(db)
+        local saved = logout()
+
+        playAs("Warr", "WARRIOR")
+        login(saved)
+        CT:LoadDefaultSpells()
+
+        assert.are.same({ 20600, 99999 }, spellIds("g1"))
+        assert.are.same({}, spellIds("g2"))
+        local main = spellIds("main")
+        assert.are.equal(20271, main[#main], "custom Judgement is kept")
+        for _, id in ipairs(main) do
+            assert.are_not.equal(642, id)
+        end
+    end)
+
+    it("keeps the paladin's own defaults on the paladin", function()
+        login(sharedShape())
+        CT:LoadDefaultSpells()
+        assert.are.same({ 1044 }, spellIds("g1"))
+        assert.are.same({ 642 }, spellIds("g2"))
+    end)
+
+    it("keeps a spell that is also this class's default", function()
+        local db = sharedShape()
+        -- Recklessness (1719) is a warrior default; Deterrence (19263) a hunter's
+        db.cooldowns.groups[2].spells = {
+            { spellId = 1719, name = "Recklessness", enabled = true },
+            { spellId = 19263, name = "Deterrence", enabled = true },
+        }
+        playAs("Warr", "WARRIOR")
+        login(db)
+        CT:LoadDefaultSpells()
+        assert.are.same({}, spellIds("g1"))
+        assert.are.same({ 1719 }, spellIds("g2"))
+    end)
+
     it("keeps each character's class marker, so a class swap does not reload defaults every login", function()
         login(sharedShape())
         local saved = logout()
