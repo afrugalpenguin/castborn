@@ -114,6 +114,58 @@ local function PrepareGroups(db)
     end
 end
 
+--------------------------------------------------------------------------------
+-- Groups belong to the character (#364)
+--------------------------------------------------------------------------------
+
+-- CastbornDB is shared by every character, so groups (and the spells in them) are also kept
+-- in CastbornDB.characters, which profiles leave alone: saved there at logout, put back at
+-- login. CastbornDB.cooldowns still holds the live set, so profiles and exports carry groups,
+-- and applying a profile gives the current character that profile's groups. A character
+-- with nothing saved yet (its first login since this) keeps the set it logged in with.
+local CHARACTER_KEYS = { "groups", "nextGroupId", "loadedForClass", "defaultsLoaded" }
+
+-- This character's entry in CastbornDB.characters; created only when create is set
+local function CharacterData(create)
+    local name, realm = UnitName("player"), GetRealmName()
+    if not name or not realm then return nil end
+    local key = name .. "-" .. realm
+    if create then
+        CastbornDB.characters = CastbornDB.characters or {}
+        CastbornDB.characters[key] = CastbornDB.characters[key] or {}
+    end
+    return CastbornDB.characters and CastbornDB.characters[key]
+end
+
+function CooldownTracker.RestoreCharacterGroups(db)
+    local data = CharacterData(false)
+    local saved = data and data.cooldowns
+    if type(saved) ~= "table" or type(saved.groups) ~= "table" then return end
+    for _, key in ipairs(CHARACTER_KEYS) do
+        db[key] = saved[key]
+    end
+end
+
+function CooldownTracker.SaveCharacterGroups(db)
+    if type(db) ~= "table" or db.groups == nil then return end
+    local data = CharacterData(true)
+    if not data then return end
+    local saved = {}
+    for _, key in ipairs(CHARACTER_KEYS) do
+        saved[key] = db[key]
+    end
+    data.cooldowns = saved
+end
+
+-- Saved variables are written at logout, so saving here loses nothing
+local logoutFrame = CreateFrame("Frame")
+logoutFrame:RegisterEvent("PLAYER_LOGOUT")
+logoutFrame:SetScript("OnEvent", function()
+    if CastbornDB and CastbornDB.cooldowns then
+        CooldownTracker.SaveCharacterGroups(CastbornDB.cooldowns)
+    end
+end)
+
 -- The groups list. Migrates first if the old shape turns up (an old profile or import).
 function CooldownTracker:GetGroups()
     local db = CastbornDB.cooldowns
@@ -602,6 +654,7 @@ end
 
 Castborn:RegisterCallback("INIT", function()
     CastbornDB.cooldowns = Castborn:MergeDefaults(CastbornDB.cooldowns or {}, defaults)
+    CooldownTracker.RestoreCharacterGroups(CastbornDB.cooldowns)
     PrepareGroups(CastbornDB.cooldowns)
 end)
 
@@ -731,6 +784,41 @@ function CooldownTracker:LoadDefaultSpells()
         db.loadedForClass = class
     end
     self:DropOtherClientSpells()
+    self:DropOtherClassSpells(class, race)
+end
+
+-- Default spells of every other class and race that this class and race do not share
+local function OtherClassDefaultIds(class, race)
+    local data = Castborn.SpellData
+    local mine, theirs = {}, {}
+    local function scan(lists, own)
+        for key, list in pairs(lists or {}) do
+            for _, spell in ipairs(list) do
+                if key == own then mine[spell.spellId] = true else theirs[spell.spellId] = true end
+            end
+        end
+    end
+    scan(data.cooldowns, class)
+    scan(data.racialCooldowns, race)
+    for id in pairs(mine) do theirs[id] = nil end
+    return theirs
+end
+
+-- Groups are copied from whichever character played last (#364), so they can hold another
+-- class's defaults, which the options cannot delete. Drop those from every group; spells the
+-- player added themselves are left alone.
+function CooldownTracker:DropOtherClassSpells(class, race)
+    local data = Castborn.SpellData
+    if not data or not class then return end
+    local other = OtherClassDefaultIds(class, race)
+    for _, group in ipairs(self:GetGroups()) do
+        local spells = group.spells or {}
+        for i = #spells, 1, -1 do
+            if not spells[i].custom and other[spells[i].spellId] then
+                table.remove(spells, i)
+            end
+        end
+    end
 end
 
 -- Saved lists can hold defaults from the other client (a list made before the spell data was
