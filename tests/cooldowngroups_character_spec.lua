@@ -26,6 +26,7 @@ end
 dofile("Core.lua")
 dofile("Systems/Anchoring.lua")
 dofile("Systems/Profiles.lua")
+dofile("Systems/ClassDefaults.lua")
 dofile("Data/SpellData.lua")
 dofile("Modules/CooldownGroup.lua")
 dofile("Modules/CooldownTracker.lua")
@@ -37,6 +38,7 @@ local CT = Castborn.CooldownTracker
 local function playAs(name, class)
     _G.UnitName = function() return name end
     _G.UnitClass = function() return class, class end
+    Castborn.playerInfo = nil
 end
 
 local function login(db)
@@ -52,6 +54,12 @@ local function logout()
         if handler then handler(f, "PLAYER_LOGOUT") end
     end
     return Castborn:DeepCopy(CastbornDB)
+end
+
+-- What READY does for the spell lists, in load order: ClassDefaults, then CooldownTracker
+local function ready()
+    Castborn.ClassDefaults:ApplyFirstRunDefaults()
+    CT:LoadDefaultSpells()
 end
 
 local function groupIds()
@@ -226,5 +234,28 @@ describe("Per-character cooldown groups", function()
         Castborn.Profiles:SaveCurrentToProfile("Copy")
         assert.is_nil(CastbornDB.profiles.Copy.characters)
         assert.are.equal(3, #CastbornDB.profiles.Copy.cooldowns.groups)
+    end)
+
+    it("keeps a character's order and unticked spells after playing another class (#374)", function()
+        login(sharedShape())
+        ready()
+        local main = CT:GetMainGroup().spells
+        local reversed = {}
+        for i = #main, 1, -1 do reversed[#reversed + 1] = main[i] end
+        CT:GetMainGroup().spells = reversed
+        reversed[1].enabled = false
+        local order = spellIds("main")
+        local saved = logout()
+
+        playAs("Shammy", "SHAMAN")
+        login(saved)
+        ready()
+        saved = logout()
+
+        playAs("Pally", "PALADIN")
+        login(saved)
+        ready()
+        assert.are.same(order, spellIds("main"))
+        assert.is_false(CT:GetMainGroup().spells[1].enabled)
     end)
 end)
