@@ -97,15 +97,11 @@ function ClassDefaults:ApplyFirstRunDefaults()
         CastbornDB.swing.enabled = self:ShouldShowSwingTimer()
     end
 
-    -- Signal ProcTracker and CooldownTracker to reload class spells on next session.
-    -- Do NOT clear the spell lists here: CooldownTracker's READY callback already
-    -- preserves custom spells when reloading for a class change, but only if
-    -- the main group's spells are still intact when that callback runs.
+    -- Signal ProcTracker to reload class spells on next session. Cooldowns are left alone:
+    -- their groups are per character (#364) and LoadDefaultSpells compares the restored
+    -- loadedForClass itself, so clearing it here would wipe this character's order (#374).
     CastbornDB.procs = CastbornDB.procs or {}
     CastbornDB.procs.loadedForClass = nil
-
-    CastbornDB.cooldowns = CastbornDB.cooldowns or {}
-    CastbornDB.cooldowns.loadedForClass = nil
 
     CastbornDB.firstRunComplete = true
     CastbornDB.firstRunClass = currentClass
