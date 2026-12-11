@@ -1,5 +1,9 @@
 # Changelog
 
+**v8.14.2**
+
+- Cooldowns: switching to a character of a different class no longer resets its cooldown group to the defaults. Your spell order and any spells you unticked are now kept
+
 **v8.14.1**
 
 - Unlocking frames with /cb unlock now shows the player, target, target-of-target and focus castbars so you can move them. Before, they disappeared straight away

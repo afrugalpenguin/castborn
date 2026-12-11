@@ -14,6 +14,13 @@ local whatsNewFrame = nil
 
 local changelog = {
     {
+        version = "8.14.2",
+        features = {},
+        fixes = {
+            "Cooldowns: switching between characters of different classes no longer resets your spell order or unticked spells",
+        },
+    },
+    {
         version = "8.14.1",
         features = {},
         fixes = {
