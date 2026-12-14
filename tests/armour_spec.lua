@@ -455,4 +455,39 @@ describe("Armour reminder seams (TBC behaviour)", function()
             end)
         end
     end)
+
+    describe("hunter aspects", function()
+        local function aspects()
+            dofile("Data/SpellData.lua")
+            local ids, list = {}, Castborn.SpellData:GetClassArmors("HUNTER")
+            for _, entry in ipairs(list) do
+                for _, id in ipairs(entry.spellIds) do ids[id] = true end
+            end
+            return ids, list
+        end
+
+        -- Every rank of every aspect, so the alert never shows with one of them up
+        local ranks = {
+            ["Aspect of the Hawk"] = { 13165, 14318, 14319, 14320, 14321, 14322, 25296, 27044 },
+            ["Aspect of the Monkey"] = { 13163 },
+            ["Aspect of the Cheetah"] = { 5118 },
+            ["Aspect of the Pack"] = { 13159 },
+            ["Aspect of the Wild"] = { 20043, 20190, 27045 },
+            ["Aspect of the Beast"] = { 13161 },
+            ["Aspect of the Viper"] = { 34074 },
+        }
+        for aspectName, ids in pairs(ranks) do
+            it("counts every rank of " .. aspectName, function()
+                local known = aspects()
+                for _, id in ipairs(ids) do
+                    assert.is_true(known[id] == true, aspectName .. " " .. id .. " missing")
+                end
+            end)
+        end
+
+        it("shows Aspect of the Hawk as the missing icon", function()
+            local _, list = aspects()
+            assert.are.equal("Aspect of the Hawk", list[#list].name)
+        end)
+    end)
 end)

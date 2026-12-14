@@ -72,7 +72,7 @@ Main hand, off hand and ranged swing bars with a glowing spark, a flash when eac
 
 ### Reminders
 
-The Armour Reminder flags a missing self-buff (mage and warlock armours, Inner Fire, paladin blessings, auras and Righteous Fury) or a missing Well Fed buff in dungeons and raids, and the alert pulses until you fix it. The Seal Tracker shows your active seal with its time left.
+The Armour Reminder flags a missing self-buff (mage and warlock armours, Inner Fire, hunter aspects, paladin blessings, auras and Righteous Fury) or a missing Well Fed buff in dungeons and raids, and the alert pulses until you fix it. The Seal Tracker shows your active seal with its time left.
 
 <p align="center"><img src="images/reminders.png" width="644" alt="Seal tracker counting down, with two armour reminders"></p>
 
