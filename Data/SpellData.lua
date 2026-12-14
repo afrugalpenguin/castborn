@@ -773,6 +773,16 @@ SpellData.armors = {
     PRIEST = {
         { name = "Inner Fire", spellIds = {588, 7128, 602, 1006, 10951, 10952, 25431} },
     },
+    -- Any aspect counts as active. Cast and buff IDs are the same. Hawk is last, for the icon.
+    HUNTER = {
+        { name = "Aspect of the Monkey",  spellIds = {13163} },
+        { name = "Aspect of the Cheetah", spellIds = {5118} },
+        { name = "Aspect of the Pack",    spellIds = {13159} },
+        { name = "Aspect of the Wild",    spellIds = {20043, 20190, 27045} },
+        { name = "Aspect of the Beast",   spellIds = {13161} },
+        { name = "Aspect of the Viper",   spellIds = {34074} },
+        { name = "Aspect of the Hawk",    spellIds = {13165, 14318, 14319, 14320, 14321, 14322, 25296, 27044} },
+    },
     PALADIN = {
         { name = "Blessing of Might",      category = "blessing", key = "might",
           spellIds = {19740, 19834, 19835, 19836, 19837, 19838, 25291, 27140,  -- regular (ranks 1-8)
